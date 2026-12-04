@@ -32,8 +32,3 @@ The scripts fit with seven-point quadrature followed by 15-point quadrature per 
 
 The maps contain all 316 persons and 24 items. Colors and shapes indicate behavior, and numbers identify items in data/item_names.csv. No uncertainty regions are drawn. Reporting reflections are applied jointly to item and person coordinates, and distances are preserved.
 
-## Executed runs
-
-Both full seven-to-15-point runs reported successful optimization (code 0). The binary logit fit estimated gamma = 0.140762 and primary-trait variance = 2.679058, with native log likelihood -3816.542186. The ordered-probit fit estimated gamma = 0.382232 and primary-trait variance = 0.630679, with native log likelihood -6045.079686.
-
-These examples use one data-based start and finite 15-point fixed integration. The binary gamma estimate differs from the archived Mplus estimate of 0.273144 obtained with 31-point adaptive integration. The scripts demonstrate the complete workflow; a numerical comparison of parameter estimates needs further quadrature/start refinement. Implementation checks do not establish that parameter estimates are stable across integration rules.
