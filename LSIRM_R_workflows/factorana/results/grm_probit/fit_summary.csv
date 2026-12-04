@@ -1,0 +1,2 @@
+"software","version","response_format","link","N","I","dimension","gamma","variance_alpha","native_quadratic_coefficient","canonical_quadratic_coefficient","free_parameters","log_likelihood","AIC","BIC","quadrature_points","anchor","optimizer_code","optimizer_message","independent_likelihood_error"
+"factorana","1.7.1","ordered three-category","probit",316,24,2,0.38223243719782,0.630678891621918,-0.5,-0.19111621859891,97,-6045.07968577045,12284.1593715409,12648.4663662588,15,22,0,"successful convergence ",0

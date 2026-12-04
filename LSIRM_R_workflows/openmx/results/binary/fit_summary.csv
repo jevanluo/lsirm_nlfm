@@ -1,0 +1,2 @@
+"N","I","D","link","gamma","q","variance_alpha","free_parameters","log_likelihood","AIC","BIC","quadrature_points_per_dimension","anchor_item","status","elapsed_seconds","predictor_error","likelihood_check_error"
+316,24,2,"logit",0.271570177538637,-0.135785088769318,2.67233591420777,73,-3816.05018579305,7778.10037158611,8052.26955317795,31,7,0,135.223,2.38697950294409e-15,4.54747350886464e-13

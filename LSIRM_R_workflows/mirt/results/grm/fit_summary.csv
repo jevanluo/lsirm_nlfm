@@ -1,0 +1,2 @@
+"software","model","link","N","I","D","free_parameters","gamma","variance_alpha","log_likelihood","AIC","BIC","anchor_item","converged","iterations","quadrature_points","native_probability_error"
+"mirt","Graded-response LSIRM","logit",316,24,2,97,0.73096170329377,1.87502893200518,-6033.76490929475,12261.5298185895,12625.8368133074,22,TRUE,94,31,5.55111512312578e-16
