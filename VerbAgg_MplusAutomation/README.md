@@ -54,6 +54,3 @@ The partial-credit example uses native Mplus `(GPCM)` syntax with unit primary-t
 
 The item-feature script preserves the archived threshold-midpoint fit, with positive item-specific threshold gaps. That input does not request a factor-score file. The manuscript’s extension figure used a separate score-reconstruction and plotting workflow.
 
-## Verification
-
-R preparation was checked on all seven entry scripts. The generated binary and ordered matrices were checked against the archived analysis data. The eight available manuscript fit summaries were checked against their archived Mplus 8.11 outputs using MplusAutomation. These checks cover the supplied inputs and result extraction. A licensed Mplus executable was unavailable in the verification environment, so the models were not re-estimated there. The revised PCM requires its first fit in Mplus.
