@@ -1,0 +1,254 @@
+TITLE: Verbal Aggression - squared-distance partial credit model;
+! Illustrative fit for 24 items with ordered categories 1, 2, 3.
+! This model is separate from the empirical analyses reported in the paper.
+! Expected structural free parameters: 97.
+! Starts come from an earlier PCM fit with an additional orientation constraint.
+
+DATA:
+  FILE = responses.dat;
+
+VARIABLE:
+  NAMES = pid y1-y24;
+  USEVARIABLES = y1-y24;
+  IDVARIABLE = pid;
+  CATEGORICAL = y1-y24 (GPCM);
+  MISSING = ALL(-999);
+
+ANALYSIS:
+  TYPE = RANDOM;
+  ESTIMATOR = MLR;
+  LINK = LOGIT;
+  ALGORITHM = INTEGRATION;
+  INTEGRATION = STANDARD(15);
+  ADAPTIVE = ON;
+  PROCESSORS = 1;
+
+MODEL:
+  ! Unit primary-trait loadings give an ordinary partial credit model.
+  alpha BY y1-y24@1;
+  alpha*0.928 (valpha);
+  [alpha@0 z1@0 z2@0];
+  z1@1;
+  z2@1;
+  alpha WITH z1@0 z2@0;
+  z1 WITH z2@0;
+
+  ! The zero loading for y1 places the first item on the first axis.
+  z1 BY y1*-0.527 (l1_1);
+  z1 BY y2*0.000 (l1_2);
+  z1 BY y3*1.230 (l1_3);
+  z1 BY y4*-0.402 (l1_4);
+  z1 BY y5*-0.167 (l1_5);
+  z1 BY y6*1.211 (l1_6);
+  z1 BY y7*-0.408 (l1_7);
+  z1 BY y8*0.033 (l1_8);
+  z1 BY y9*1.401 (l1_9);
+  z1 BY y10*-0.559 (l1_10);
+  z1 BY y11*0.105 (l1_11);
+  z1 BY y12*1.402 (l1_12);
+  z1 BY y13*0.011 (l1_13);
+  z1 BY y14*0.358 (l1_14);
+  z1 BY y15*1.449 (l1_15);
+  z1 BY y16*0.075 (l1_16);
+  z1 BY y17*0.374 (l1_17);
+  z1 BY y18*1.388 (l1_18);
+  z1 BY y19*-0.037 (l1_19);
+  z1 BY y20*0.285 (l1_20);
+  z1 BY y21*1.687 (l1_21);
+  z1 BY y22*-0.060 (l1_22);
+  z1 BY y23*0.407 (l1_23);
+  z1 BY y24*1.393 (l1_24);
+
+  z2 BY y1@0;
+  z2 BY y2*0.063 (l2_2);
+  z2 BY y3*0.205 (l2_3);
+  z2 BY y4*-0.114 (l2_4);
+  z2 BY y5*0.162 (l2_5);
+  z2 BY y6*0.027 (l2_6);
+  z2 BY y7*0.023 (l2_7);
+  z2 BY y8*-0.022 (l2_8);
+  z2 BY y9*-0.161 (l2_9);
+  z2 BY y10*-0.840 (l2_10);
+  z2 BY y11*-0.569 (l2_11);
+  z2 BY y12*-0.373 (l2_12);
+  z2 BY y13*-1.201 (l2_13);
+  z2 BY y14*-0.677 (l2_14);
+  z2 BY y15*-0.249 (l2_15);
+  z2 BY y16*-1.221 (l2_16);
+  z2 BY y17*-0.531 (l2_17);
+  z2 BY y18*-0.138 (l2_18);
+  z2 BY y19*-0.929 (l2_19);
+  z2 BY y20*-0.502 (l2_20);
+  z2 BY y21*-0.041 (l2_21);
+  z2 BY y22*-2.412 (l2_22);
+  z2 BY y23*-1.367 (l2_23);
+  z2 BY y24*-1.014 (l2_24);
+
+  ! Both adjacent-category logits use the same item predictor.
+  z1sq | z1 XWITH z1;
+  z2sq | z2 XWITH z2;
+  y1-y24 ON z1sq*-0.359552 (q_load);
+  y1-y24 ON z2sq*-0.359552 (q_load);
+
+  ! These are the fitted steps at the interaction map origin.
+  [y1$1*-1.319] (b1_1);
+  [y1$2*-0.640] (b2_1);
+  [y2$1*-0.651] (b1_2);
+  [y2$2*-0.412] (b2_2);
+  [y3$1*-0.361] (b1_3);
+  [y3$2*0.870] (b2_3);
+  [y4$1*-1.909] (b1_4);
+  [y4$2*-0.626] (b2_4);
+  [y5$1*-0.834] (b1_5);
+  [y5$2*-0.348] (b2_5);
+  [y6$1*-0.177] (b1_6);
+  [y6$2*0.475] (b2_6);
+  [y7$1*-0.900] (b1_7);
+  [y7$2*0.513] (b2_7);
+  [y8$1*0.151] (b1_8);
+  [y8$2*1.405] (b2_8);
+  [y9$1*1.217] (b1_9);
+  [y9$2*2.777] (b2_9);
+  [y10$1*-1.474] (b1_10);
+  [y10$2*0.275] (b2_10);
+  [y11$1*-0.007] (b1_11);
+  [y11$2*0.739] (b2_11);
+  [y12$1*0.905] (b1_12);
+  [y12$2*1.528] (b2_12);
+  [y13$1*-1.512] (b1_13);
+  [y13$2*-0.167] (b2_13);
+  [y14$1*-0.592] (b1_14);
+  [y14$2*0.148] (b2_14);
+  [y15$1*0.740] (b1_15);
+  [y15$2*1.412] (b2_15);
+  [y16$1*-1.076] (b1_16);
+  [y16$2*-0.121] (b2_16);
+  [y17$1*-0.225] (b1_17);
+  [y17$2*0.485] (b2_17);
+  [y18$1*1.316] (b1_18);
+  [y18$2*1.794] (b2_18);
+  [y19$1*-0.229] (b1_19);
+  [y19$2*1.414] (b2_19);
+  [y20$1*0.937] (b1_20);
+  [y20$2*1.878] (b2_20);
+  [y21$1*2.844] (b1_21);
+  [y21$2*3.824] (b2_21);
+  [y22$1*-1.340] (b1_22);
+  [y22$2*1.239] (b2_22);
+  [y23$1*0.116] (b1_23);
+  [y23$2*1.389] (b2_23);
+  [y24$1*1.938] (b1_24);
+  [y24$2*2.712] (b2_24);
+
+MODEL CONSTRAINT:
+  NEW(gamma_rt*0.848 gamma
+      w1_1-w1_24 w2_1-w2_24
+      tau1_1-tau1_24 tau2_1-tau2_24);
+  gamma = gamma_rt*gamma_rt;
+  q_load = -gamma/2;
+
+  ! Recover item coordinates and baseline steps for gamma > 0.
+  w1_1 = l1_1/gamma;
+  w2_1 = 0;
+  tau1_1 = b1_1 - l1_1**2/(2*gamma);
+  tau2_1 = b2_1 - l1_1**2/(2*gamma);
+  w1_2 = l1_2/gamma;
+  w2_2 = l2_2/gamma;
+  tau1_2 = b1_2 - (l1_2**2 + l2_2**2)/(2*gamma);
+  tau2_2 = b2_2 - (l1_2**2 + l2_2**2)/(2*gamma);
+  w1_3 = l1_3/gamma;
+  w2_3 = l2_3/gamma;
+  tau1_3 = b1_3 - (l1_3**2 + l2_3**2)/(2*gamma);
+  tau2_3 = b2_3 - (l1_3**2 + l2_3**2)/(2*gamma);
+  w1_4 = l1_4/gamma;
+  w2_4 = l2_4/gamma;
+  tau1_4 = b1_4 - (l1_4**2 + l2_4**2)/(2*gamma);
+  tau2_4 = b2_4 - (l1_4**2 + l2_4**2)/(2*gamma);
+  w1_5 = l1_5/gamma;
+  w2_5 = l2_5/gamma;
+  tau1_5 = b1_5 - (l1_5**2 + l2_5**2)/(2*gamma);
+  tau2_5 = b2_5 - (l1_5**2 + l2_5**2)/(2*gamma);
+  w1_6 = l1_6/gamma;
+  w2_6 = l2_6/gamma;
+  tau1_6 = b1_6 - (l1_6**2 + l2_6**2)/(2*gamma);
+  tau2_6 = b2_6 - (l1_6**2 + l2_6**2)/(2*gamma);
+  w1_7 = l1_7/gamma;
+  w2_7 = l2_7/gamma;
+  tau1_7 = b1_7 - (l1_7**2 + l2_7**2)/(2*gamma);
+  tau2_7 = b2_7 - (l1_7**2 + l2_7**2)/(2*gamma);
+  w1_8 = l1_8/gamma;
+  w2_8 = l2_8/gamma;
+  tau1_8 = b1_8 - (l1_8**2 + l2_8**2)/(2*gamma);
+  tau2_8 = b2_8 - (l1_8**2 + l2_8**2)/(2*gamma);
+  w1_9 = l1_9/gamma;
+  w2_9 = l2_9/gamma;
+  tau1_9 = b1_9 - (l1_9**2 + l2_9**2)/(2*gamma);
+  tau2_9 = b2_9 - (l1_9**2 + l2_9**2)/(2*gamma);
+  w1_10 = l1_10/gamma;
+  w2_10 = l2_10/gamma;
+  tau1_10 = b1_10 - (l1_10**2 + l2_10**2)/(2*gamma);
+  tau2_10 = b2_10 - (l1_10**2 + l2_10**2)/(2*gamma);
+  w1_11 = l1_11/gamma;
+  w2_11 = l2_11/gamma;
+  tau1_11 = b1_11 - (l1_11**2 + l2_11**2)/(2*gamma);
+  tau2_11 = b2_11 - (l1_11**2 + l2_11**2)/(2*gamma);
+  w1_12 = l1_12/gamma;
+  w2_12 = l2_12/gamma;
+  tau1_12 = b1_12 - (l1_12**2 + l2_12**2)/(2*gamma);
+  tau2_12 = b2_12 - (l1_12**2 + l2_12**2)/(2*gamma);
+  w1_13 = l1_13/gamma;
+  w2_13 = l2_13/gamma;
+  tau1_13 = b1_13 - (l1_13**2 + l2_13**2)/(2*gamma);
+  tau2_13 = b2_13 - (l1_13**2 + l2_13**2)/(2*gamma);
+  w1_14 = l1_14/gamma;
+  w2_14 = l2_14/gamma;
+  tau1_14 = b1_14 - (l1_14**2 + l2_14**2)/(2*gamma);
+  tau2_14 = b2_14 - (l1_14**2 + l2_14**2)/(2*gamma);
+  w1_15 = l1_15/gamma;
+  w2_15 = l2_15/gamma;
+  tau1_15 = b1_15 - (l1_15**2 + l2_15**2)/(2*gamma);
+  tau2_15 = b2_15 - (l1_15**2 + l2_15**2)/(2*gamma);
+  w1_16 = l1_16/gamma;
+  w2_16 = l2_16/gamma;
+  tau1_16 = b1_16 - (l1_16**2 + l2_16**2)/(2*gamma);
+  tau2_16 = b2_16 - (l1_16**2 + l2_16**2)/(2*gamma);
+  w1_17 = l1_17/gamma;
+  w2_17 = l2_17/gamma;
+  tau1_17 = b1_17 - (l1_17**2 + l2_17**2)/(2*gamma);
+  tau2_17 = b2_17 - (l1_17**2 + l2_17**2)/(2*gamma);
+  w1_18 = l1_18/gamma;
+  w2_18 = l2_18/gamma;
+  tau1_18 = b1_18 - (l1_18**2 + l2_18**2)/(2*gamma);
+  tau2_18 = b2_18 - (l1_18**2 + l2_18**2)/(2*gamma);
+  w1_19 = l1_19/gamma;
+  w2_19 = l2_19/gamma;
+  tau1_19 = b1_19 - (l1_19**2 + l2_19**2)/(2*gamma);
+  tau2_19 = b2_19 - (l1_19**2 + l2_19**2)/(2*gamma);
+  w1_20 = l1_20/gamma;
+  w2_20 = l2_20/gamma;
+  tau1_20 = b1_20 - (l1_20**2 + l2_20**2)/(2*gamma);
+  tau2_20 = b2_20 - (l1_20**2 + l2_20**2)/(2*gamma);
+  w1_21 = l1_21/gamma;
+  w2_21 = l2_21/gamma;
+  tau1_21 = b1_21 - (l1_21**2 + l2_21**2)/(2*gamma);
+  tau2_21 = b2_21 - (l1_21**2 + l2_21**2)/(2*gamma);
+  w1_22 = l1_22/gamma;
+  w2_22 = l2_22/gamma;
+  tau1_22 = b1_22 - (l1_22**2 + l2_22**2)/(2*gamma);
+  tau2_22 = b2_22 - (l1_22**2 + l2_22**2)/(2*gamma);
+  w1_23 = l1_23/gamma;
+  w2_23 = l2_23/gamma;
+  tau1_23 = b1_23 - (l1_23**2 + l2_23**2)/(2*gamma);
+  tau2_23 = b2_23 - (l1_23**2 + l2_23**2)/(2*gamma);
+  w1_24 = l1_24/gamma;
+  w2_24 = l2_24/gamma;
+  tau1_24 = b1_24 - (l1_24**2 + l2_24**2)/(2*gamma);
+  tau2_24 = b2_24 - (l1_24**2 + l2_24**2)/(2*gamma);
+
+OUTPUT:
+  TECH1 TECH3 TECH8 CINTERVAL;
+
+SAVEDATA:
+  FILE = pcm_fscores.dat;
+  SAVE = FSCORES;
+  FORMAT = FREE;

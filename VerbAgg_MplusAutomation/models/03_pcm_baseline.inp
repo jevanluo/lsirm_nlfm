@@ -1,0 +1,86 @@
+TITLE: Verbal Aggression - partial credit model without interaction;
+! Illustrative comparison for the 24-item squared-distance PCM.
+! This model is separate from the empirical analyses reported in the paper.
+! Expected structural free parameters: 49.
+
+DATA:
+  FILE = responses.dat;
+
+VARIABLE:
+  NAMES = pid y1-y24;
+  USEVARIABLES = y1-y24;
+  IDVARIABLE = pid;
+  CATEGORICAL = y1-y24 (GPCM);
+  MISSING = ALL(-999);
+
+ANALYSIS:
+  TYPE = RANDOM;
+  ESTIMATOR = MLR;
+  LINK = LOGIT;
+  ALGORITHM = INTEGRATION;
+  INTEGRATION = STANDARD(15);
+  ADAPTIVE = ON;
+  PROCESSORS = 1;
+
+MODEL:
+  alpha BY y1-y24@1;
+  alpha*0.935 (valpha);
+  [alpha@0];
+
+  ! The estimated steps are the baseline steps without an offset.
+  [y1$1*-0.423] (tau1_1);
+  [y1$2*-0.087] (tau2_1);
+  [y2$1*0.128] (tau1_2);
+  [y2$2*0.149] (tau2_2);
+  [y3$1*0.314] (tau1_3);
+  [y3$2*0.941] (tau2_3);
+  [y4$1*-0.973] (tau1_4);
+  [y4$2*-0.029] (tau2_4);
+  [y5$1*-0.036] (tau1_5);
+  [y5$2*0.203] (tau2_5);
+  [y6$1*0.495] (tau1_6);
+  [y6$2*0.590] (tau2_6);
+  [y7$1*-0.129] (tau1_7);
+  [y7$2*1.001] (tau2_7);
+  [y8$1*0.815] (tau1_8);
+  [y8$2*1.867] (tau2_8);
+  [y9$1*1.492] (tau1_9);
+  [y9$2*2.479] (tau2_9);
+  [y10$1*-0.560] (tau1_10);
+  [y10$2*0.660] (tau2_10);
+  [y11$1*0.658] (tau1_11);
+  [y11$2*1.161] (tau2_11);
+  [y12$1*1.275] (tau1_12);
+  [y12$2*1.305] (tau2_12);
+  [y13$1*-0.531] (tau1_13);
+  [y13$2*0.175] (tau2_13);
+  [y14$1*0.139] (tau1_14);
+  [y14$2*0.561] (tau2_14);
+  [y15$1*1.143] (tau1_15);
+  [y15$2*1.193] (tau2_15);
+  [y16$1*-0.187] (tau1_16);
+  [y16$2*0.173] (tau2_16);
+  [y17$1*0.457] (tau1_17);
+  [y17$2*0.899] (tau2_17);
+  [y18$1*1.622] (tau1_18);
+  [y18$2*1.552] (tau2_18);
+  [y19$1*0.412] (tau1_19);
+  [y19$2*1.678] (tau2_19);
+  [y20$1*1.509] (tau1_20);
+  [y20$2*2.208] (tau2_20);
+  [y21$1*2.753] (tau1_21);
+  [y21$2*3.081] (tau2_21);
+  [y22$1*-0.228] (tau1_22);
+  [y22$2*0.750] (tau2_22);
+  [y23$1*0.649] (tau1_23);
+  [y23$2*1.324] (tau2_23);
+  [y24$1*1.992] (tau1_24);
+  [y24$2*2.067] (tau2_24);
+
+OUTPUT:
+  TECH1 TECH3 TECH8 CINTERVAL;
+
+SAVEDATA:
+  FILE = pcm_baseline_fscores.dat;
+  SAVE = FSCORES;
+  FORMAT = FREE;

@@ -1,0 +1,91 @@
+TITLE: BASELINE GRM;
+! Expected structural free parameters: 49
+
+DATA:
+  FILE = responses.dat;
+VARIABLE:
+  NAMES = pid y1-y24;
+  USEVARIABLES = y1-y24;
+  IDVARIABLE = pid;
+  CATEGORICAL = y1-y24;
+  MISSING = ALL(-999);
+
+ANALYSIS:
+  TYPE = GENERAL;
+  ESTIMATOR = MLR;
+  LINK = LOGIT;
+  ALGORITHM = INTEGRATION;
+  INTEGRATION = STANDARD(31);
+  ADAPTIVE = ON;
+  PROCESSORS = 1;
+  MITERATIONS = 2000;
+  MCONVERGENCE = 1e-06;
+  LOGCRITERION = 1e-06;
+  RLOGCRITERION = 1e-09;
+
+MODEL:
+  alpha BY y1-y24@1;
+  alpha*1.687 (valpha);
+  [alpha@0];
+  [y1$1*-1.167] (t1_1);
+  [y1$2*0.47] (t1_2);
+  [y2$1*-0.5610000000000001] (t2_1);
+  [y2$2*0.92] (t2_2);
+  [y3$1*-0.043] (t3_1);
+  [y3$2*1.798] (t3_2);
+  [y4$1*-1.675] (t4_1);
+  [y4$2*0.355] (t4_2);
+  [y5$1*-0.654] (t5_1);
+  [y5$2*0.928] (t5_2);
+  [y6$1*-0.016] (t6_1);
+  [y6$2*1.509] (t6_2);
+  [y7$1*-0.471] (t7_1);
+  [y7$2*1.641] (t7_2);
+  [y8$1*0.679] (t8_1);
+  [y8$2*2.926] (t8_2);
+  [y9$1*1.449] (t9_1);
+  [y9$2*3.804] (t9_2);
+  [y10$1*-1.022] (t10_1);
+  [y10$2*1.163] (t10_2);
+  [y11$1*0.348] (t11_1);
+  [y11$2*2.17] (t11_2);
+  [y12$1*1.019] (t12_1);
+  [y12$2*2.608] (t12_2);
+  [y13$1*-1.163] (t13_1);
+  [y13$2*0.718] (t13_2);
+  [y14$1*-0.369] (t14_1);
+  [y14$2*1.379] (t14_2);
+  [y15$1*0.874] (t15_1);
+  [y15$2*2.472] (t15_2);
+  [y16$1*-0.827] (t16_1);
+  [y16$2*0.842] (t16_2);
+  [y17$1*0.057] (t17_1);
+  [y17$2*1.84] (t17_2);
+  [y18$1*1.438] (t18_1);
+  [y18$2*3.087] (t18_2);
+  [y19$1*0.233] (t19_1);
+  [y19$2*2.542] (t19_2);
+  [y20$1*1.443] (t20_1);
+  [y20$2*3.62] (t20_2);
+  [y21$1*2.839] (t21_1);
+  [y21$2*5.203] (t21_2);
+  [y22$1*-0.624] (t22_1);
+  [y22$2*1.399] (t22_2);
+  [y23$1*0.368] (t23_1);
+  [y23$2*2.307] (t23_2);
+  [y24$1*1.918] (t24_1);
+  [y24$2*3.763] (t24_2);
+
+OUTPUT:
+  TECH1;
+  TECH3;
+  TECH8;
+  TECH10;
+  CINTERVAL;
+
+SAVEDATA:
+  FILE = 02_grm_baseline_fscores.dat;
+  SAVE = FSCORES;
+  FORMAT = F20.12;
+  RESULTS = 02_grm_baseline_results.dat;
+  TECH3 = 02_grm_baseline_tech3.dat;

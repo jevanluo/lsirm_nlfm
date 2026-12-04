@@ -1,0 +1,66 @@
+TITLE: BASELINE BINARY;
+! Expected structural free parameters: 25
+
+DATA:
+  FILE = responses.dat;
+VARIABLE:
+  NAMES = pid y1-y24;
+  USEVARIABLES = y1-y24;
+  IDVARIABLE = pid;
+  CATEGORICAL = y1-y24;
+  MISSING = ALL(-999);
+
+ANALYSIS:
+  TYPE = GENERAL;
+  ESTIMATOR = MLR;
+  LINK = LOGIT;
+  ALGORITHM = INTEGRATION;
+  INTEGRATION = STANDARD(31);
+  ADAPTIVE = ON;
+  PROCESSORS = 1;
+  MITERATIONS = 2000;
+  MCONVERGENCE = 1e-06;
+  LOGCRITERION = 1e-06;
+  RLOGCRITERION = 1e-09;
+
+MODEL:
+  alpha BY y1-y24@1;
+  alpha*1.919 (valpha);
+  [alpha@0];
+  [y1$1*-1.221] (t1_1);
+  [y2$1*-0.5639999999999999] (t2_1);
+  [y3$1*-0.08] (t3_1);
+  [y4$1*-1.748] (t4_1);
+  [y5$1*-0.707] (t5_1);
+  [y6$1*-0.012] (t6_1);
+  [y7$1*-0.529] (t7_1);
+  [y8$1*0.6860000000000001] (t8_1);
+  [y9$1*1.527] (t9_1);
+  [y10$1*-1.082] (t10_1);
+  [y11$1*0.349] (t11_1);
+  [y12$1*1.044] (t12_1);
+  [y13$1*-1.221] (t13_1);
+  [y14$1*-0.389] (t14_1);
+  [y15$1*0.871] (t15_1);
+  [y16$1*-0.872] (t16_1);
+  [y17$1*0.057] (t17_1);
+  [y18$1*1.482] (t18_1);
+  [y19$1*0.211] (t19_1);
+  [y20$1*1.504] (t20_1);
+  [y21$1*2.976] (t21_1);
+  [y22$1*-0.707] (t22_1);
+  [y23$1*0.384] (t23_1);
+  [y24$1*2] (t24_1);
+
+OUTPUT:
+  TECH1;
+  TECH3;
+  TECH8;
+  CINTERVAL;
+
+SAVEDATA:
+  FILE = 01_binary_baseline_fscores.dat;
+  SAVE = FSCORES;
+  FORMAT = F20.12;
+  RESULTS = 01_binary_baseline_results.dat;
+  TECH3 = 01_binary_baseline_tech3.dat;
