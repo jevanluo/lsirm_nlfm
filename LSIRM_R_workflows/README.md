@@ -46,7 +46,6 @@ Each script writes to its own results subfolder. Outputs include:
 - fit_summary.csv: link, parameter count, interaction weight, trait variance, likelihood and numerical settings;
 - native_parameters.csv and a native or compact fitted-result RDS file;
 - interaction_map.pdf, interaction_map.svg and interaction_map.png;
-- sessionInfo.txt and relevant numerical checks.
 
 The scripts retain all persons and items in the map. Gray points represent persons; colored symbols and item numbers identify items. Colors and shapes indicate behavior. All reported coordinate changes are reflections applied jointly to item positions, person positions and linear loadings. No map is rescaled to resemble a different fit.
 
@@ -64,32 +63,6 @@ factorana uses an equivalent scale: native coordinates u have shared variance ga
     beta = b - ||v||^2 / 2
 
 The factorana exports include native coordinates/loadings as well as the recovered unit-coordinate scale. Its primary loadings are fixed at one and its primary-trait variance is estimated directly.
-
-## Why the factorana constraint block is longer
-
-In the tested factorana 1.7.1, the direct quadratic-loading equality map does not enforce the required ties. These examples instead fix the quadratic terms through the package's exposed native C++ constraint setter and tie the coordinate variances through its working variance-equality option.
-
-The native gradient interface also requires the second coordinate-variance input slot to remain in its score vector. The likelihood copies the shared variance into that slot; maxLik fixes this unused input slot so it is excluded from optimization. Thus the binary and ordered fits estimate 73 and 97 parameters, respectively. The block is explicit in each script, and its active gradient was independently checked. No package source is modified and no new likelihood or gradient function is defined.
-
-factorana's existing likelihood and score functions are passed directly to maxLik. This is a native likelihood-interface workflow, rather than an estimate_model_rcpp call. OpenMx similarly uses a likelihood expressed in its native matrix algebra, rather than its default Gaussian/probit RAM model.
-
-## Verification
-
-Read verification/QA.md for the completed execution and numerical checks. Data hashes are in verification/input_manifest.json. verification/static_example_audit.csv records the zero-function/source-engine checks for all six examples. Independent numerical checks are retained within each software's verification folder.
-
-The examples are instructional single-start fits with explicitly stated integration settings. To initialize the coordinate loadings, they remove a person-mean response proxy from the centered item responses and take the first two principal components of the residual matrix. These loadings also determine the initial orientation and anchor item. The optimizer then estimates the loadings from the original responses.
-
-The submission scripts simplify package loading and file paths. The archived results use the same data, starting values, model code and estimation settings.
-
-## Tested settings and numerical scope
-
-The completed examples used R 4.3.1, OpenMx 2.21.13, mirt 1.40, factorana 1.7.1 and maxLik 1.5-2.1. All six fitting blocks completed with their package's success indicator. The examples' own likelihood/constraint checks and separate independent person-score checks passed.
-
-OpenMx uses 11 then 31 Gauss-Hermite points per dimension. mirt uses its native Gaussian prior with 21 then 31 equally spaced quadrature points; the native grid limit is set explicitly to permit 31 cubed nodes. factorana uses seven then 15 Gauss-Hermite points with its existing analytic score interface. These are different numerical rules and single data-based starts.
-
-The factorana binary logit example estimates gamma = 0.141 on its 15-point grid, compared with approximately 0.272 to 0.277 for the 31-point OpenMx and mirt examples. The constraint and likelihood checks passed, but this estimate and its more dispersed item map need further numerical refinement before being used as a close cross-software replication. The quadrature settings are editable in each script. This package supplies complete native workflows, without asserting that these finite-grid fits have identical numerical precision.
-
-See verification/execution_summary.csv for the actual fitted values and verification/QA.md for the scope of the checks.
 
 ## Package documentation
 
