@@ -1,0 +1,74 @@
+TITLE: Four-item PCM illustration;
+! Illustration only; not fitted for this appendix.
+! Data columns: numeric pid, then y1-y4; no header.
+DATA:
+  FILE = pcm4.dat;
+
+VARIABLE:
+  NAMES = pid y1-y4;
+  USEVARIABLES = y1-y4;
+  IDVARIABLE = pid;
+  CATEGORICAL = y1-y4 (GPCM);
+  MISSING = ALL(-999);
+
+ANALYSIS:
+  ESTIMATOR = MLR;
+  TYPE = RANDOM;
+  LINK = LOGIT;
+  ALGORITHM = INTEGRATION;
+  INTEGRATION = STANDARD(15);
+  ADAPTIVE = ON;
+
+MODEL:
+  alpha BY y1-y4@1;
+  alpha*;
+  z1 BY y1* (l1_1) y2* (l1_2)
+        y3* (l1_3) y4* (l1_4);
+  z2 BY y1@0 y2* (l2_2)
+        y3* (l2_3) y4* (l2_4);
+  [alpha@0 z1@0 z2@0];
+  z1@1; z2@1;
+  alpha WITH z1@0 z2@0;
+  z1 WITH z2@0;
+
+  z1sq | z1 XWITH z1;
+  z2sq | z2 XWITH z2;
+  y1-y4 ON z1sq* (q_load);
+  y1-y4 ON z2sq* (q_load);
+
+  [y1$1] (b12); [y1$2] (b13);
+  [y2$1] (b22); [y2$2] (b23);
+  [y3$1] (b32); [y3$2] (b33);
+  [y4$1] (b42); [y4$2] (b43);
+
+MODEL CONSTRAINT:
+  NEW(gamma_rt gamma
+      w11 w12 w21 w22 w31 w32 w41 w42
+      tau12 tau13 tau22 tau23 tau32 tau33 tau42 tau43);
+  gamma = gamma_rt*gamma_rt;
+  q_load = -gamma/2;
+
+  w11 = l1_1/gamma;
+  w12 = 0;
+  tau12 = b12 - l1_1**2/(2*gamma);
+  tau13 = b13 - l1_1**2/(2*gamma);
+  w21 = l1_2/gamma;
+  w22 = l2_2/gamma;
+  tau22 = b22 - (l1_2**2 + l2_2**2)/(2*gamma);
+  tau23 = b23 - (l1_2**2 + l2_2**2)/(2*gamma);
+  w31 = l1_3/gamma;
+  w32 = l2_3/gamma;
+  tau32 = b32 - (l1_3**2 + l2_3**2)/(2*gamma);
+  tau33 = b33 - (l1_3**2 + l2_3**2)/(2*gamma);
+  w41 = l1_4/gamma;
+  w42 = l2_4/gamma;
+  tau42 = b42 - (l1_4**2 + l2_4**2)/(2*gamma);
+  tau43 = b43 - (l1_4**2 + l2_4**2)/(2*gamma);
+
+OUTPUT:
+  TECH1 TECH3 TECH8 CINTERVAL;
+
+SAVEDATA:
+  FILE = pcm4_fscores.dat;
+  SAVE = FSCORES;
+  FORMAT = FREE;
